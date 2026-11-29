@@ -31,6 +31,7 @@
   "join_session": "Oturuma katıl",
   "no_result_search_input": "\"{{ searchInput }}\" için herhangi bir sonuç bulunamadı",
   "action_permanent": "Bu işlem geri alınamaz.",
+  "row_actions": "{{name}} için işlemler",
   "homepage": {
     "welcome_bbb": "BigBlueButton uygulamasına hoş geldiniz.",
     "bigbluebutton_description": "BigBlueButton, çevrim içi sınıflar için açık kaynaklı bir internet konferansı sistemidir. Platform, öğrencilerin gerçek zamanlı olarak işbirliği yapmalarını ve geri bildirim almalarını sağlayarak uygulamalı öğrenme zamanının en iyi şekilde kullanılmasını sağlar.",
