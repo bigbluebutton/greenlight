@@ -14,20 +14,14 @@
 // You should have received a copy of the GNU Lesser General Public License along
 // with Greenlight; if not, see <http://www.gnu.org/licenses/>.
 
-import React, { useState } from 'react';
-import {
-  VideoCameraIcon, ClipboardDocumentIcon,
-} from '@heroicons/react/24/outline';
+import React from 'react';
+import { VideoCameraIcon } from '@heroicons/react/24/outline';
 import PropTypes from 'prop-types';
-import {
-  Button, Stack,
-} from 'react-bootstrap';
+import { Stack } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
-import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
 import { useAuth } from '../../../../contexts/auth/AuthProvider';
 import { localizeDateTimeString } from '../../../../helpers/DateTimeHelper';
-import useRedirectRecordingUrl from '../../../../hooks/mutations/recordings/useRedirectRecordingUrl';
-import CopyRecordingPopover from '../../../recordings/CopyRecordingPopover';
+import RecordingFormats from '../../../recordings/RecordingFormats';
 
 // TODO: Amir - Refactor this.
 export default function PublicRecordingRow({
@@ -36,8 +30,6 @@ export default function PublicRecordingRow({
   const { t } = useTranslation();
 
   const currentUser = useAuth();
-  const redirectRecordingUrl = useRedirectRecordingUrl();
-  const [showCopyPopover, setShowCopyPopover] = useState(false);
 
   const localizedTime = localizeDateTimeString(recording?.recorded_at, currentUser?.language);
   const formats = recording.formats.sort(
@@ -59,36 +51,7 @@ export default function PublicRecordingRow({
       </td>
       <td className="border-0" data-label={t('recording.length')}> {t('recording.length_in_minutes', { recording })} </td>
       <td className="border-0" data-label={t('recording.formats')}>
-        {formats.map((format) => (
-          <Button
-            onClick={() => redirectRecordingUrl.mutate({ record_id: recording.record_id, format: format.recording_type })}
-            className={`btn-sm rounded-pill me-1 mt-1 border-0 btn-format-${format.recording_type.toLowerCase()}`}
-            key={`${format.recording_type}-${recording.record_id}`}
-          >
-            {format.recording_type}
-          </Button>
-        ))}
-      </td>
-      <td className="border-start-0 cell-actions">
-        <Stack direction="horizontal" className="float-end recordings-icons">
-          <OverlayTrigger
-            trigger="click"
-            show={showCopyPopover}
-            onToggle={(show) => setShowCopyPopover(show)}
-            rootClose
-            overlay={(
-              <CopyRecordingPopover
-                recording={recording}
-                formats={formats}
-                onCopied={() => setShowCopyPopover(false)}
-              />
-            )}
-          >
-            <Button variant="icon" className="mt-1 me-3" title={t('recording.copy_recording_urls')}>
-              <ClipboardDocumentIcon className="hi-s text-muted" />
-            </Button>
-          </OverlayTrigger>
-        </Stack>
+        <RecordingFormats recordId={recording.record_id} formats={formats} />
       </td>
     </tr>
   );
