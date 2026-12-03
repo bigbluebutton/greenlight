@@ -187,7 +187,7 @@
     "protected": "Protected",
     "public": "Public",
     "public_protected": "Public/Protected",
-    "formats_help": "Displays the available playback formats. Selecting a format opens the BigBlueButton Recording in a new tab",
+    "formats_help": "Displays the available playback formats. Selecting a format opens the BigBlueButton Recording in a new tab, and the copy icon next to it copies a link to that format",
     "visibility_help": {
       "public_protected": "The recording is available on the Public Recordings page, accessible from the Room Join page. It can also be shared with others using a one-time access link",
       "public": "The recording is available on the Public Recordings page, accessible from the Room Join page, and its link can be shared with anyone",
@@ -197,7 +197,7 @@
     },
     "length_in_minutes": "{{recording.length}} min.",
     "processing_recording": "Processing recording, this may take several minutes...",
-    "copy_recording_urls": "Copy Recording Url(s)",
+    "copy_format_url": "Copy {{format}} link",
     "recordings_list_empty": "You don't have any recordings yet!",
     "public_recordings_list_empty": "There are no public recordings yet!",
     "recordings_list_empty_description": "Recordings will appear here after you start a meeting and record it.",
