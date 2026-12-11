@@ -30,7 +30,7 @@ RUN apk update \
 
 FROM base AS prod
 
-ARG PACKAGES='postgresql16-client libpq-dev tzdata imagemagick yarn bash jpeg-dev glib'
+ARG PACKAGES='postgresql17-client libpq-dev tzdata imagemagick yarn bash jpeg-dev glib'
 COPY --from=build $RAILS_ROOT/vendor/bundle ./vendor/bundle
 COPY package.json yarn.lock ./
 RUN apk update \
