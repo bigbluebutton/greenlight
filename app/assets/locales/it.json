@@ -31,6 +31,7 @@
   "join_session": "Partecipa alla sessione",
   "no_result_search_input": "Nessun risultato per \"{{ searchInput }}\"",
   "action_permanent": "Questa azione non può essere annullata.",
+  "row_actions": "Azioni per {{name}}",
   "homepage": {
     "welcome_bbb": "Benvenuto su BigBlueButton.",
     "bigbluebutton_description": "BigBlueButton è un sistema di aule virtuali open source per lezioni online. La piattaforma ottimizza il tempo dedicato all'apprendimento applicato, consentendo ai discenti di collaborare e ricevere feedback in tempo reale.",
@@ -186,7 +187,7 @@
     "protected": "Protetta",
     "public": "Pubblica",
     "public_protected": "Pubblica/Protetta",
-    "formats_help": "Visualizza i formati di riproduzione disponibili. Selezionando un formato si apre la registrazione BigBlueButton in una nuova scheda.",
+    "formats_help": "   Visualizza i formati di riproduzione disponibili. Selezionando un formato, la registrazione di BigBlueButton viene aperta in una nuova scheda, e l'icona di copia accanto ad esso consente di copiare il collegamento in quel formato.",
     "visibility_help": {
       "public_protected": "La registrazione è disponibile nella pagina Registrazioni pubbliche, accessibile dalla pagina Partecipa alla Stanza. Può anche essere condivisa con altri tramite un link di accesso una tantum.",
       "public": "La registrazione è disponibile nella pagina Registrazioni pubbliche, accessibile dalla pagina Partecipa alla stanza, e il suo collegamento può essere condiviso con chiunque",
@@ -196,7 +197,7 @@
     },
     "length_in_minutes": "{{recording.length}} min.",
     "processing_recording": "Registrazione in elaborazione, può richiedere del tempo...",
-    "copy_recording_urls": "Copia URL Registrazione",
+    "copy_format_url": "Copia link in {{format}}",
     "recordings_list_empty": "Non ci sono registrazioni.",
     "public_recordings_list_empty": "Non ci sono registrazioni pubbliche.",
     "recordings_list_empty_description": "Le registrazioni verranno visualizzate qui dopo aver avviato una riunione e averla registrata.",
