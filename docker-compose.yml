@@ -1,17 +1,17 @@
 ---
 services:
   postgres:
-    image: postgres:14-alpine3.20
+    image: postgres:17-alpine
     container_name: postgres
     restart: unless-stopped
     volumes:
-      - ./data/postgres/14/database_data:/var/lib/postgresql/data
+      - ./data/postgres/17/database_data:/var/lib/postgresql/data
     environment:
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=
 
   redis:
-    image: redis:6.2-alpine3.20
+    image: redis:8-alpine
     container_name: redis
     restart: unless-stopped
     volumes:
