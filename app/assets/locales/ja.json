@@ -31,6 +31,7 @@
   "join_session": "会議に参加",
   "no_result_search_input": "\"{{ searchInput }}\"は見つかりませんでした",
   "action_permanent": "この操作は取り消すことができません",
+  "row_actions": "{{name}} の動作",
   "homepage": {
     "welcome_bbb": "BigBlueButton へようこそ",
     "bigbluebutton_description": "BigBlueButtonは、オンライン授業に最適化された、オープンソースのウェブ会議システムです。生徒や学生が協働し、すぐにフィードバックが得られるようにすることで、より多くの時間を実践的な学びにあてることができます。",
@@ -186,7 +187,7 @@
     "protected": "保護",
     "public": "公開",
     "public_protected": "公開 / 保護",
-    "formats_help": "可能な再生方式が表示されます。選択すると、BigBlueButtonの録画が新しいタブで再生されます",
+    "formats_help": "利用可能な録画フォーマットを表示します。クリックすると、新しいタブが開き、BigBlueButtonの録画が再生されます。隣のコピーアイコンをクリックすると、その録画フォーマットへのリンクがコピーされます。",
     "visibility_help": {
       "public_protected": "録画が、公開録画のページから再生可能です。公開録画のページには、会議参加のページから誰でもアクセスできます。一回限りの接続リンクを使って他人と共有することも可能です",
       "public": "録画が、公開録画のページから再生可能です。公開録画のページには、会議参加のページから誰でもアクセスできます。録画へのリンクは誰とでも共有可能です",
@@ -196,7 +197,7 @@
     },
     "length_in_minutes": "{{recording.length}}分",
     "processing_recording": "録画を処理中。数分かかることがあります...",
-    "copy_recording_urls": "録画のURLをコピー",
+    "copy_format_url": "{{format}} へのリンクをコピー",
     "recordings_list_empty": "まだ録画がありません！",
     "public_recordings_list_empty": "公開された録画はまだありません！",
     "recordings_list_empty_description": "会議を開始し、それを録画すると、ここに録画データが表示されます。",
