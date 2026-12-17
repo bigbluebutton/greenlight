@@ -187,7 +187,7 @@
     "protected": "Korunmuş",
     "public": "Herkese açık",
     "public_protected": "Herkese açık / Korunmuş",
-    "formats_help": "Kullanılabilecek oynatma biçimlerini gösterir. Bir biçim seçildiğinde yeni bir sekmede BigBlueButton kaydı açılır.",
+    "formats_help": "Kullanılabilecek oynatma biçimlerini görüntüler. Bir biçim seçildiğinde, BigBlueButton kaydı yeni bir sekmede açılır ve yanındaki kopyala simgesi bu biçimde bir bağlantıyı kopyalar",
     "visibility_help": {
       "public_protected": "Kayıt, odaya katıl sayfasından erişilebilen herkese açık kayıtlar sayfasında bulunur. Tek seferlik bir erişim bağlantısı ile başkalarıyla da paylaşılabilir",
       "public": "Kayıt, odaya katıl sayfasından erişilebilen herkese açık kayıtlar sayfasında bulunur ve bağlantısı herkesle paylaşılabilir.",
@@ -197,7 +197,7 @@
     },
     "length_in_minutes": "{{recording.length}} dakika",
     "processing_recording": "Kayıt işleniyor. Bu işlem birkaç dakika sürebilir...",
-    "copy_recording_urls": "Kayıt adreslerini kopyala",
+    "copy_format_url": "{{format}} bağlantısını kopyala",
     "recordings_list_empty": "Henüz bir kaydınız yok!",
     "public_recordings_list_empty": "Henüz herkese açık bir kayıt yok!",
     "recordings_list_empty_description": "Toplantıları başlatıp kayıt ettikten sonra kayıtlarınız burada görüntülenecek.",
