@@ -1,7 +1,7 @@
 
   keycloak:
     command: start
-    image: quay.io/keycloak/keycloak:26.0
+    image: quay.io/keycloak/keycloak:26.8
     container_name: keycloak
     restart: unless-stopped
     environment:
