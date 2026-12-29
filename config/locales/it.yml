@@ -72,6 +72,12 @@ it:
       email: "Email: %{email}"
       admin_panel: "Pannello di amministrazione"
       take_action: "Per visualizzare il nuovo utente o intraprendere l'azione necessaria, visitare il Pannello di amministrazione"
+    recording_ready:
+      recording_ready: La tua registrazione BigBlueButton è pronta
+      recording_ready_description: "L'elaborazione della registrazione della tua riunione in %{room_name} è terminata."
+      view_recording: "Per visualizzare la registrazione, si prega di cliccare sul pulsante qui sotto."
+      view_recordings: Visualizza registrazioni
+      why_received: Ricevi questa email perché nelle impostazioni di questa stanza sono attivate le notifiche di registrazione.
     reset:
       password_reset: Reimposta password
       password_reset_requested: "È stata richiesta la reimpostazione della password %{email}."
