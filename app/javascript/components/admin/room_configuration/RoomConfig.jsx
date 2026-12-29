@@ -58,7 +58,7 @@ export default function RoomConfig() {
             isLoading
               ? (
                 // eslint-disable-next-line react/no-array-index-key
-                [...Array(8)].map((val, idx) => <RoomConfigPlaceHolder key={idx} />)
+                [...Array(9)].map((val, idx) => <RoomConfigPlaceHolder key={idx} />)
               )
               : (
                 <div className="p-4">
@@ -97,6 +97,12 @@ export default function RoomConfig() {
                     subtitle={t('admin.room_configuration.configurations.mute_users_on_join_description')}
                     settingName="muteOnStart"
                     value={roomConfigs?.muteOnStart}
+                  />
+                  <RoomConfigRow
+                    title={t('admin.room_configuration.configurations.notify_recording_ready')}
+                    subtitle={t('admin.room_configuration.configurations.notify_recording_ready_description')}
+                    settingName="glNotifyRecordingReady"
+                    value={roomConfigs?.glNotifyRecordingReady}
                   />
                   <RoomConfigRow
                     title={t('admin.room_configuration.configurations.viewer_access_code')}

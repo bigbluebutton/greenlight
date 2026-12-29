@@ -116,9 +116,16 @@ class ExternalController < ApplicationController
     unless Recording.exists?(record_id:)
       @room = Room.find_by(meeting_id: response[0]['meeting_id'])
       @room.update(recordings_processing: @room.recordings_processing - 1) unless @room.recordings_processing.zero?
+      settings = RoomSettingsGetter.new(room_id: @room.id, provider: current_provider, current_user:, settings: 'glNotifyRecordingReady').call
     end
 
     RecordingCreator.new(recording:, first_creation: true).call
+
+    # Email the room owner if they enabled the setting (only set for new recordings, so duplicate requests don't notify again)
+    if settings&.dig('glNotifyRecordingReady') == 'true' && ENV['SMTP_SERVER'].present?
+      UserMailer.with(user: @room.user, room_name: @room.name, room_url: room_url(@room.friendly_id), base_url: request.base_url,
+                      provider: current_provider).recording_ready_email.deliver_later
+    end
 
     render json: {}, status: :ok
   rescue JWT::DecodeError

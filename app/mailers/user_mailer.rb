@@ -56,6 +56,14 @@ class UserMailer < ApplicationMailer
     mail(to: emails, subject: t('email.new_user_signup.new_user'))
   end
 
+  def recording_ready_email
+    @user = params[:user]
+    @room_name = params[:room_name]
+    @room_url = params[:room_url]
+
+    mail(to: email_address_with_name(@user.email, @user.name), subject: t('email.recording_ready.recording_ready'))
+  end
+
   private
 
   def preset
