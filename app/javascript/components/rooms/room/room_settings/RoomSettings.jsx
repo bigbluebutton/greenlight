@@ -36,6 +36,7 @@ import UnshareRoom from './UnshareRoom';
 import useServerTags from '../../../../hooks/queries/rooms/useServerTags';
 import useServerTagsFallbackMode from '../../../../hooks/queries/rooms/useServerTagsFallbackMode';
 import ServerTagRow from './ServerTagRow';
+import useEnv from '../../../../hooks/queries/env/useEnv';
 
 export default function RoomSettings() {
   const { t } = useTranslation();
@@ -46,6 +47,7 @@ export default function RoomSettings() {
   const { data: room } = useRoom(friendlyId);
   const { data: serverTags } = useServerTags(friendlyId);
   const { data: serverTagsFallbackMode } = useServerTagsFallbackMode();
+  const { data: env } = useEnv();
 
   const updateMutationWrapper = () => useUpdateRoomSetting(friendlyId);
   const deleteMutationWrapper = (args) => useDeleteRoom({ friendlyId, ...args });
@@ -131,6 +133,15 @@ export default function RoomSettings() {
                 config={roomConfigs?.muteOnStart}
                 description={t('room.settings.mute_users_on_join')}
               />
+              {(currentUser?.permissions?.CanRecord === 'true') && roomSetting?.data?.record === 'true' && env?.SMTP_ENABLED && (
+                <RoomSettingsRow
+                  settingName="glNotifyRecordingReady"
+                  updateMutation={updateMutationWrapper}
+                  value={roomSetting?.data?.glNotifyRecordingReady}
+                  config={roomConfigs?.glNotifyRecordingReady}
+                  description={t('room.settings.notify_recording_ready')}
+                />
+              )}
               <div className="float-end mt-3">
                 <Stack direction="horizontal" gap={2}>
                   {

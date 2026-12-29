@@ -646,6 +646,87 @@ RSpec.describe ExternalController do
 
       post :recording_ready
     end
+
+    context 'recording ready notification' do
+      let(:smtp_server) { 'test.com' }
+      let(:config_value) { 'optional' }
+      let(:setting_value) { 'true' }
+
+      around do |example|
+        original = ENV.fetch('SMTP_SERVER', nil)
+        ENV['SMTP_SERVER'] = smtp_server
+        example.run
+      ensure
+        ENV['SMTP_SERVER'] = original
+      end
+
+      before do
+        meeting_option = create(:meeting_option, name: 'glNotifyRecordingReady', default_value: 'false')
+        create(:rooms_configuration, meeting_option:, provider: room.user.provider, value: config_value)
+        RoomMeetingOption.find_or_initialize_by(room:, meeting_option:).update!(value: setting_value)
+      end
+
+      it 'emails the room owner when the setting is enabled' do
+        post :recording_ready
+
+        expect(response).to have_http_status(:ok)
+        expect(ActionMailer::MailDeliveryJob).to have_been_enqueued.exactly(:once).with(
+          'UserMailer', 'recording_ready_email', 'deliver_now',
+          params: hash_including(user: room.user, room_name: room.name, room_url: "http://test.host/rooms/#{room.friendly_id}"),
+          args: []
+        )
+      end
+
+      it 'does not email the room owner again for a duplicate request' do
+        create(:recording, record_id: sample_recording[:recordID])
+
+        post :recording_ready
+
+        expect(ActionMailer::MailDeliveryJob).not_to have_been_enqueued
+      end
+
+      context 'when the setting is disabled' do
+        let(:setting_value) { 'false' }
+
+        it 'does not email the room owner' do
+          post :recording_ready
+
+          expect(response).to have_http_status(:ok)
+          expect(ActionMailer::MailDeliveryJob).not_to have_been_enqueued
+        end
+
+        context 'but force enabled by the administrator' do
+          let(:config_value) { 'true' }
+
+          it 'emails the room owner' do
+            post :recording_ready
+
+            expect(ActionMailer::MailDeliveryJob).to have_been_enqueued.exactly(:once)
+          end
+        end
+      end
+
+      context 'when disabled by the administrator' do
+        let(:config_value) { 'false' }
+
+        it 'does not email the room owner' do
+          post :recording_ready
+
+          expect(ActionMailer::MailDeliveryJob).not_to have_been_enqueued
+        end
+      end
+
+      context 'when SMTP is not configured' do
+        let(:smtp_server) { nil }
+
+        it 'does not email the room owner' do
+          post :recording_ready
+
+          expect(response).to have_http_status(:ok)
+          expect(ActionMailer::MailDeliveryJob).not_to have_been_enqueued
+        end
+      end
+    end
   end
 
   describe '#meeting_ended' do

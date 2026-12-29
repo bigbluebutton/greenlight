@@ -37,4 +37,9 @@ module ClientRoutable
   def admin_panel_url
     "#{root_url}admin/users"
   end
+
+  # Generates a client side room url.
+  def room_url(friendly_id)
+    "#{root_url}rooms/#{friendly_id}"
+  end
 end

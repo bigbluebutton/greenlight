@@ -169,6 +169,7 @@ RSpec.describe Api::V1::Admin::TenantsController do
     MeetingOption.find_or_create_by(name: 'glRequireAuthentication', default_value: 'false')
     MeetingOption.find_or_create_by(name: 'glModeratorAccessCode', default_value: '')
     MeetingOption.find_or_create_by(name: 'glViewerAccessCode', default_value: '')
+    MeetingOption.find_or_create_by(name: 'glNotifyRecordingReady', default_value: 'false')
   end
 
   def create_roles(providers)
@@ -211,7 +212,8 @@ RSpec.describe Api::V1::Admin::TenantsController do
         { meeting_option: MeetingOption.find_by(name: 'glAnyoneJoinAsModerator'), value: 'optional', provider: },
         { meeting_option: MeetingOption.find_by(name: 'glRequireAuthentication'), value: 'optional', provider: },
         { meeting_option: MeetingOption.find_by(name: 'glViewerAccessCode'), value: 'optional', provider: },
-        { meeting_option: MeetingOption.find_by(name: 'glModeratorAccessCode'), value: 'optional', provider: }
+        { meeting_option: MeetingOption.find_by(name: 'glModeratorAccessCode'), value: 'optional', provider: },
+        { meeting_option: MeetingOption.find_by(name: 'glNotifyRecordingReady'), value: 'optional', provider: }
       ]
     end
   end
