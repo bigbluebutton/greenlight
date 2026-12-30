@@ -72,6 +72,12 @@ ja:
       email: "メール: %{email}"
       admin_panel: "管理者パネル"
       take_action: "新しいユーザーをチェックしたり、必要な操作を行ったりするには、管理者パネルを使用してください"
+    recording_ready:
+      recording_ready: BigBlueButtonの録画の準備ができました
+      recording_ready_description: "%{room_name} での会議録画の準備が終わりました。"
+      view_recording: 録画を視聴するには、下のボタンを押してください。
+      view_recordings: 録画を視聴
+      why_received: この会議室で、録画準備のお知らせ機能が有効になっており、そのためこのメールが届いています。
     reset:
       password_reset: パスワード再設定
       password_reset_requested: "%{email}に対してパスワードの再設定が要請されました。"
